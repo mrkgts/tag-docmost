@@ -1,5 +1,5 @@
 import React from "react";
-import { Group, Text } from "@mantine/core";
+import { Group } from "@mantine/core";
 import classes from "./auth.module.css";
 
 type AuthLayoutProps = {
@@ -11,14 +11,11 @@ export function AuthLayout({ children }: AuthLayoutProps) {
     <>
       <Group justify="center" gap={8} className={classes.logo}>
         <img
-          src="/icons/favicon-32x32.png"
-          alt="Docmost"
-          width={22}
-          height={22}
+          src="/icons/tag-logo.png"
+          alt="TAG Knowledge Base"
+          height={40}
+          style={{ userSelect: "none" }}
         />
-        <Text size="28px" fw={700} style={{ userSelect: "none" }}>
-          Docmost
-        </Text>
       </Group>
       <main>{children}</main>
     </>

@@ -1,10 +1,10 @@
 {
-  "name": "Docmost",
-  "short_name": "Docmost",
+  "name": "TAG Knowledge Base",
+  "short_name": "TAG KB",
   "start_url": "/",
   "display": "standalone",
-  "background_color": "#222",
-  "theme_color": "#222",
+  "background_color": "#FFFFFF",
+  "theme_color": "#3B6088",
   "icons": [
     {
       "src": "icons/favicon-16x16.png",

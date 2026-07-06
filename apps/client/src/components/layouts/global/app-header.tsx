@@ -3,7 +3,6 @@ import {
   Badge,
   Box,
   Group,
-  Text,
   Tooltip,
   UnstyledButton,
 } from "@mantine/core";
@@ -84,23 +83,27 @@ export function AppHeader() {
             />
           </Tooltip>
 
-          <Link to="/home" className={classes.brand} aria-label="Docmost">
+          <Link
+            to="/home"
+            className={classes.brand}
+            aria-label="TAG Knowledge Base"
+          >
             <Box hiddenFrom="sm" className={classes.brandIcon}>
               <img
                 src="/icons/favicon-32x32.png"
-                alt="Docmost"
+                alt="TAG Knowledge Base"
                 width={22}
                 height={22}
               />
             </Box>
-            <Text
-              size="lg"
-              fw={600}
-              style={{ userSelect: "none" }}
-              visibleFrom="sm"
-            >
-              Docmost
-            </Text>
+            <Box visibleFrom="sm">
+              <img
+                src="/icons/tag-logo.png"
+                alt="TAG Knowledge Base"
+                height={22}
+                style={{ display: "block", userSelect: "none" }}
+              />
+            </Box>
           </Link>
 
           <Group ml={50} gap={5} className={classes.links} visibleFrom="sm">

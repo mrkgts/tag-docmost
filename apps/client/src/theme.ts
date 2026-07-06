@@ -5,17 +5,18 @@ import {
   Tabs,
 } from "@mantine/core";
 
+// TAG Blue (#3B6088) palette — index 6 is the primary filled shade
 const blue: MantineColorsTuple = [
-  "#e7f3ff",
-  "#d0e4ff",
-  "#a1c6fa",
-  "#6ea6f6",
-  "#458bf2",
-  "#2b7af1",
-  "#0b60d8",
-  "#1b72f2",
-  "#0056c1",
-  "#004aac",
+  "#eef3f8",
+  "#d9e2ec",
+  "#b3c4d6",
+  "#8aa4bf",
+  "#6789a9",
+  "#4f779b",
+  "#3B6088",
+  "#335478",
+  "#2b4768",
+  "#223a57",
 ];
 
 const red: MantineColorsTuple = [
@@ -32,6 +33,8 @@ const red: MantineColorsTuple = [
 ];
 
 export const theme = createTheme({
+  fontFamily: "'Open Sans', system-ui, sans-serif",
+  headings: { fontFamily: "'Montserrat', system-ui, sans-serif" },
   colors: {
     blue,
     red,
