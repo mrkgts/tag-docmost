@@ -2,6 +2,12 @@
 .env.dev
 .env.prod
 data
+
+# OS / editor junk
+desktop.ini
+Thumbs.db
+.DS_Store
+
 # compiled output
 /dist
 /node_modules

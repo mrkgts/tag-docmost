@@ -39,6 +39,10 @@ import {
   Templates,
 } from './db';
 import { PageEmbeddings } from '@docmost/db/types/embeddings.types';
+import {
+  KnowledgeAgentSessions,
+  KnowledgeAgentChanges,
+} from '@docmost/db/types/knowledge-agent.types';
 
 // AI Chat
 export type AiChat = Selectable<AiChats>;
@@ -238,3 +242,18 @@ export type UpdatableAudit = Updateable<Omit<_Audit, 'id'>>;
 export type Template = Selectable<Templates>;
 export type InsertableTemplate = Insertable<Templates>;
 export type UpdatableTemplate = Updateable<Omit<Templates, 'id'>>;
+
+// Knowledge Agent Session
+export type KnowledgeAgentSession = Selectable<KnowledgeAgentSessions>;
+export type InsertableKnowledgeAgentSession =
+  Insertable<KnowledgeAgentSessions>;
+export type UpdatableKnowledgeAgentSession = Updateable<
+  Omit<KnowledgeAgentSessions, 'id'>
+>;
+
+// Knowledge Agent Change
+export type KnowledgeAgentChange = Selectable<KnowledgeAgentChanges>;
+export type InsertableKnowledgeAgentChange = Insertable<KnowledgeAgentChanges>;
+export type UpdatableKnowledgeAgentChange = Updateable<
+  Omit<KnowledgeAgentChanges, 'id'>
+>;

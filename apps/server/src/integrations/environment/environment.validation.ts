@@ -155,6 +155,23 @@ export class EnvironmentVariables {
   @IsUrl({ protocols: ['http', 'https'], require_tld: false })
   OLLAMA_API_URL: string;
 
+  // Knowledge Agent (Anthropic). All optional — boot must not require a key.
+  @IsOptional()
+  @IsString()
+  ANTHROPIC_API_KEY: string;
+
+  @IsOptional()
+  @IsString()
+  ANTHROPIC_AUTH_TOKEN: string;
+
+  @IsOptional()
+  @IsUrl({ protocols: ['http', 'https'], require_tld: false })
+  ANTHROPIC_BASE_URL: string;
+
+  @IsOptional()
+  @IsString()
+  KNOWLEDGE_AGENT_MODEL: string;
+
   @IsOptional()
   @IsIn(['postgres', 'clickhouse'])
   @IsString()

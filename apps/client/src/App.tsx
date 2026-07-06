@@ -46,6 +46,11 @@ import FavoritesPage from "@/pages/favorites/favorites-page";
 import AiChat from "@/ee/ai-chat/pages/ai-chat.tsx";
 import VerifyEmail from "@/ee/pages/verify-email.tsx";
 import LabelPage from "@/pages/label/label-page";
+import KnowledgeAgentPage from "@/pages/knowledge-agent/knowledge-agent";
+import AskKbPage from "@/pages/kb-qa/ask";
+import StewardPage from "@/pages/kb-steward/steward";
+import ApprovalsPage from "@/pages/kb-approvals/approvals";
+import GapsPage from "@/pages/kb-gaps/gaps";
 
 export default function App() {
   const { t } = useTranslation();
@@ -89,6 +94,18 @@ export default function App() {
 
         <Route element={<Layout />}>
           <Route path={"/home"} element={<Home />} />
+          <Route
+            path={"/knowledge-agent"}
+            element={<KnowledgeAgentPage />}
+          />
+          <Route
+            path={"/knowledge-agent/:sessionId"}
+            element={<KnowledgeAgentPage />}
+          />
+          <Route path={"/ask"} element={<AskKbPage />} />
+          <Route path={"/steward"} element={<StewardPage />} />
+          <Route path={"/approvals"} element={<ApprovalsPage />} />
+          <Route path={"/gaps"} element={<GapsPage />} />
           <Route path={"/ai"} element={<AiChat />} />
           <Route path={"/ai/chat/:chatId"} element={<AiChat />} />
           <Route path={"/spaces"} element={<SpacesPage />} />

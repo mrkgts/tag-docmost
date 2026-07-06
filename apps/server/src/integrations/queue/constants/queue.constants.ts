@@ -6,6 +6,7 @@ export enum QueueName {
   FILE_TASK_QUEUE = '{file-task-queue}',
   SEARCH_QUEUE = '{search-queue}',
   AI_QUEUE = '{ai-queue}',
+  KNOWLEDGE_AGENT_QUEUE = '{knowledge-agent-queue}',
   HISTORY_QUEUE = '{history-queue}',
   NOTIFICATION_QUEUE = '{notification-queue}',
   AUDIT_QUEUE = '{audit-queue}',
@@ -83,4 +84,8 @@ export enum QueueJob {
 
   PDF_EXPORT_TASK = 'pdf-export-task',
   PDF_EXPORT_CLEANUP = 'pdf-export-cleanup',
+
+  KNOWLEDGE_AGENT_ANALYZE = 'knowledge-agent-analyze',
+  KNOWLEDGE_AGENT_PROPOSE = 'knowledge-agent-propose',
+  KNOWLEDGE_AGENT_APPLY = 'knowledge-agent-apply',
 }

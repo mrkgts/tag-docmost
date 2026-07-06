@@ -23,6 +23,10 @@ import { NotificationModule } from './notification/notification.module';
 import { WatcherModule } from './watcher/watcher.module';
 import { FavoriteModule } from './favorite/favorite.module';
 import { SessionModule } from './session/session.module';
+import { KnowledgeAgentModule } from './knowledge-agent/knowledge-agent.module';
+import { KbQaModule } from './kb-qa/kb-qa.module';
+import { KbStewardModule } from './kb-steward/kb-steward.module';
+import { KbGapsModule } from './kb-gaps/kb-gaps.module';
 import { ClsMiddleware } from 'nestjs-cls';
 
 @Module({
@@ -44,6 +48,10 @@ import { ClsMiddleware } from 'nestjs-cls';
     NotificationModule,
     WatcherModule,
     SessionModule,
+    KnowledgeAgentModule,
+    KbQaModule,
+    KbStewardModule,
+    KbGapsModule,
   ],
 })
 export class CoreModule implements NestModule {

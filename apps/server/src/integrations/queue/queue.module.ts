@@ -74,6 +74,14 @@ import { GeneralQueueProcessor } from './processors/general-queue.processor';
       },
     }),
     BullModule.registerQueue({
+      name: QueueName.KNOWLEDGE_AGENT_QUEUE,
+      defaultJobOptions: {
+        removeOnComplete: { count: 50 },
+        removeOnFail: { count: 50 },
+        attempts: 1,
+      },
+    }),
+    BullModule.registerQueue({
       name: QueueName.HISTORY_QUEUE,
       defaultJobOptions: {
         removeOnComplete: true,

@@ -8,6 +8,11 @@ import {
   IconSettings,
   IconUserPlus,
   IconTemplate,
+  IconSparkles,
+  IconMessages,
+  IconChecks,
+  IconBulb,
+  IconStethoscope,
 } from "@tabler/icons-react";
 import { Link, useLocation } from "react-router-dom";
 import classes from "./global-sidebar.module.css";
@@ -37,6 +42,11 @@ export default function GlobalSidebar() {
     { label: "Home", icon: IconHome, path: "/home" },
     { label: "Favorites", icon: IconStar, path: "/favorites" },
     { label: "Spaces", icon: IconLayoutGrid, path: "/spaces" },
+    { label: "Knowledge Agent", icon: IconSparkles, path: "/knowledge-agent" },
+    { label: "Ask KB", icon: IconMessages, path: "/ask" },
+    { label: "Steward Rounds", icon: IconStethoscope, path: "/steward" },
+    { label: "Approvals", icon: IconChecks, path: "/approvals" },
+    { label: "Knowledge Gaps", icon: IconBulb, path: "/gaps" },
     {
       label: "Templates",
       icon: IconTemplate,

@@ -329,6 +329,29 @@ export class EnvironmentService {
     );
   }
 
+  // Knowledge Agent (Anthropic via Vercel AI SDK)
+  getAnthropicApiKey(): string | undefined {
+    return this.configService.get<string>('ANTHROPIC_API_KEY');
+  }
+
+  // Optional pluggable auth seam: a bearer/OAuth token used instead of the API
+  // key (e.g. a Claude Code subscription OAuth token for personal single-instance
+  // use). The API key is the supported, documented default.
+  getAnthropicAuthToken(): string | undefined {
+    return this.configService.get<string>('ANTHROPIC_AUTH_TOKEN');
+  }
+
+  getAnthropicBaseUrl(): string | undefined {
+    return this.configService.get<string>('ANTHROPIC_BASE_URL');
+  }
+
+  getKnowledgeAgentModel(): string {
+    return this.configService.get<string>(
+      'KNOWLEDGE_AGENT_MODEL',
+      'claude-sonnet-4-6',
+    );
+  }
+
   getEventStoreDriver(): string {
     return this.configService
       .get<string>('EVENT_STORE_DRIVER', 'postgres')

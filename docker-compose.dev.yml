@@ -1,0 +1,36 @@
+# Local dev dependencies for `pnpm dev` (Postgres + Redis only).
+# Separate from the production stack: own project name + volumes, host-published
+# ports. Start with:
+#   docker compose -p tagkb-dev -f docker-compose.dev.yml up -d
+services:
+  db:
+    # pgvector-enabled Postgres 18 (drop-in; adds the `vector` extension used by
+    # Ask TAG KB / page_embeddings). Same data dir as stock postgres:18.
+    image: pgvector/pgvector:pg18
+    container_name: tagkb-dev-db
+    environment:
+      POSTGRES_DB: docmost
+      POSTGRES_USER: docmost
+      POSTGRES_PASSWORD: devsecret
+    # Bind to loopback only — never expose the dev DB to the LAN.
+    ports:
+      - "127.0.0.1:5432:5432"
+    restart: unless-stopped
+    volumes:
+      - dev_db_data:/var/lib/postgresql
+
+  redis:
+    image: redis:8
+    container_name: tagkb-dev-redis
+    # Require a password and bind to loopback only (see REDIS_URL in .env).
+    command:
+      ["redis-server", "--appendonly", "yes", "--requirepass", "3ce1bfd7ac1aadf0f3ca05e42546e7bb"]
+    ports:
+      - "127.0.0.1:6379:6379"
+    restart: unless-stopped
+    volumes:
+      - dev_redis_data:/data
+
+volumes:
+  dev_db_data:
+  dev_redis_data:

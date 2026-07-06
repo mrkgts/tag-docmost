@@ -16,6 +16,7 @@ import {
   IconPlus,
   IconSearch,
   IconSettings,
+  IconSparkles,
   IconStar,
   IconStarFilled,
   IconTemplate,
@@ -152,6 +153,31 @@ export function SpaceSidebar() {
                   stroke={2}
                 />
                 <span>{t("Space settings")}</span>
+              </div>
+            </UnstyledButton>
+
+            <UnstyledButton
+              component={Link}
+              to={`/knowledge-agent?spaceId=${space.id}`}
+              className={clsx(
+                classes.menu,
+                location.pathname.toLowerCase() === "/knowledge-agent"
+                  ? classes.activeButton
+                  : "",
+              )}
+              onClick={() => {
+                if (mobileSidebarOpened) {
+                  toggleMobileSidebar();
+                }
+              }}
+            >
+              <div className={classes.menuItemInner}>
+                <IconSparkles
+                  size={18}
+                  className={classes.menuItemIcon}
+                  stroke={2}
+                />
+                <span>{t("Knowledge Agent")}</span>
               </div>
             </UnstyledButton>
 
