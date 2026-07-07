@@ -2,7 +2,6 @@ import { useEffect, useMemo, useState } from "react";
 import {
   ActionIcon,
   Anchor,
-  Button,
   Group,
   Stack,
   Switch,
@@ -10,11 +9,11 @@ import {
   TextInput,
 } from "@mantine/core";
 import { IconExternalLink, IconLock } from "@tabler/icons-react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { getPageIcon } from "@/lib";
 import CopyTextButton from "@/components/common/copy";
-import { getAppUrl, isCloud } from "@/lib/config";
+import { getAppUrl } from "@/lib/config";
 import { buildPageUrl } from "@/features/page/page.utils";
 import {
   useCreateShareMutation,
@@ -22,7 +21,6 @@ import {
   useShareForPageQuery,
   useUpdateShareMutation,
 } from "@/features/share/queries/share-query";
-import useTrial from "@/ee/hooks/use-trial";
 
 type PublishTabProps = {
   pageId: string;
@@ -32,11 +30,15 @@ type PublishTabProps = {
   spaceSharingDisabled?: boolean;
 };
 
-export function PublishTab({ pageId, readOnly, isRestricted, workspaceSharingDisabled, spaceSharingDisabled }: PublishTabProps) {
+export function PublishTab({
+  pageId,
+  readOnly,
+  isRestricted,
+  workspaceSharingDisabled,
+  spaceSharingDisabled,
+}: PublishTabProps) {
   const { t } = useTranslation();
-  const navigate = useNavigate();
   const { pageSlug, spaceSlug } = useParams();
-  const { isTrial } = useTrial();
 
   const { data: share } = useShareForPageQuery(pageId);
   const createShareMutation = useCreateShareMutation();
@@ -64,31 +66,27 @@ export function PublishTab({ pageId, readOnly, isRestricted, workspaceSharingDis
         searchIndexing: false,
       });
       setIsPagePublic(value);
-    } else {
-      if (share && share.id) {
-        deleteShareMutation.mutateAsync(share.id);
-        setIsPagePublic(value);
-      }
+    } else if (share && share.id) {
+      deleteShareMutation.mutateAsync(share.id);
+      setIsPagePublic(value);
     }
   };
 
   const handleSubPagesChange = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    const value = event.currentTarget.checked;
     updateShareMutation.mutateAsync({
       shareId: share.id,
-      includeSubPages: value,
+      includeSubPages: event.currentTarget.checked,
     });
   };
 
   const handleIndexSearchChange = async (
     event: React.ChangeEvent<HTMLInputElement>,
   ) => {
-    const value = event.currentTarget.checked;
     updateShareMutation.mutateAsync({
       shareId: share.id,
-      searchIndexing: value,
+      searchIndexing: event.currentTarget.checked,
     });
   };
 
@@ -115,25 +113,6 @@ export function PublishTab({ pageId, readOnly, isRestricted, workspaceSharingDis
     ),
     [publicLink],
   );
-
-  if (isCloud() && isTrial) {
-    return (
-      <Stack align="center" py="md">
-        <IconLock size={20} stroke={1.5} />
-        <Text size="sm" ta="center" fw={500}>
-          {t("Upgrade to share pages")}
-        </Text>
-        <Text size="sm" c="dimmed" ta="center">
-          {t(
-            "Page sharing is available on paid plans. Upgrade to share your pages publicly.",
-          )}
-        </Text>
-        <Button size="xs" onClick={() => navigate("/settings/billing")}>
-          {t("Upgrade Plan")}
-        </Button>
-      </Stack>
-    );
-  }
 
   if (workspaceSharingDisabled || spaceSharingDisabled) {
     return (
@@ -172,10 +151,7 @@ export function PublishTab({ pageId, readOnly, isRestricted, workspaceSharingDis
         <Anchor
           size="sm"
           underline="never"
-          style={{
-            cursor: "pointer",
-            color: "var(--mantine-color-text)",
-          }}
+          style={{ cursor: "pointer", color: "var(--mantine-color-text)" }}
           component={Link}
           to={buildPageUrl(
             spaceSlug,

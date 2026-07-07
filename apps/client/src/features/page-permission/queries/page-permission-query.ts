@@ -6,12 +6,15 @@ import {
   useQueryClient,
   UseQueryResult,
 } from "@tanstack/react-query";
+import { notifications } from "@mantine/notifications";
+import { useTranslation } from "react-i18next";
+import { IPage } from "@/features/page/types/page.types";
 import {
   IAddPagePermission,
   IPageRestrictionInfo,
   IRemovePagePermission,
   IUpdatePagePermissionRole,
-} from "@/ee/page-permission/types/page-permission.types";
+} from "../types/page-permission.types";
 import {
   addPagePermission,
   getPagePermissions,
@@ -20,16 +23,20 @@ import {
   restrictPage,
   unrestrictPage,
   updatePagePermissionRole,
-} from "@/ee/page-permission/services/page-permission-service";
-import { IPage } from "@/features/page/types/page.types";
-import { notifications } from "@mantine/notifications";
-import { useTranslation } from "react-i18next";
+} from "../services/page-permission-service";
+
+const RESTRICTION_INFO_KEY = "page-restriction-info";
+const PERMISSIONS_KEY = "page-permissions";
+
+function errorMessageOf(error: unknown, fallback: string): string {
+  return (error as any)?.["response"]?.data?.message || fallback;
+}
 
 export function usePageRestrictionInfoQuery(
   pageId: string | undefined,
 ): UseQueryResult<IPageRestrictionInfo, Error> {
   return useQuery({
-    queryKey: ["page-restriction-info", pageId],
+    queryKey: [RESTRICTION_INFO_KEY, pageId],
     queryFn: () => getPageRestrictionInfo(pageId),
     enabled: !!pageId,
   });
@@ -37,10 +44,9 @@ export function usePageRestrictionInfoQuery(
 
 export function usePagePermissionsQuery(pageId: string) {
   return useInfiniteQuery({
-    queryKey: ["page-permissions", pageId],
+    queryKey: [PERMISSIONS_KEY, pageId],
     queryFn: ({ pageParam }) => getPagePermissions(pageId, pageParam),
     enabled: !!pageId,
-    //gcTime: 5000,
     placeholderData: keepPreviousData,
     initialPageParam: undefined as string | undefined,
     getNextPageParam: (lastPage) =>
@@ -48,29 +54,18 @@ export function usePagePermissionsQuery(pageId: string) {
   });
 }
 
-function updatePageRestrictionCache(
+function syncRestrictionCache(
   queryClient: ReturnType<typeof useQueryClient>,
   pageId: string,
   hasRestriction: boolean,
 ) {
-  queryClient.setQueriesData<IPage>(
-    { queryKey: ["pages"] },
-    (old) => {
-      if (old?.id === pageId) {
-        return {
-          ...old,
-          permissions: { ...old.permissions, hasRestriction },
-        };
-      }
-      return old;
-    },
+  queryClient.setQueriesData<IPage>({ queryKey: ["pages"] }, (old) =>
+    old?.id === pageId
+      ? { ...old, permissions: { ...old.permissions, hasRestriction } }
+      : old,
   );
-  queryClient.invalidateQueries({
-    queryKey: ["page-restriction-info", pageId],
-  });
-  queryClient.removeQueries({
-    queryKey: ["page-permissions", pageId],
-  });
+  queryClient.invalidateQueries({ queryKey: [RESTRICTION_INFO_KEY, pageId] });
+  queryClient.removeQueries({ queryKey: [PERMISSIONS_KEY, pageId] });
 }
 
 export function useRestrictPageMutation() {
@@ -79,16 +74,12 @@ export function useRestrictPageMutation() {
 
   return useMutation<void, Error, string>({
     mutationFn: (pageId) => restrictPage(pageId),
-    onSuccess: (_, pageId) => {
-      updatePageRestrictionCache(queryClient, pageId, true);
-    },
-    onError: (error) => {
-      const errorMessage = error["response"]?.data?.message;
+    onSuccess: (_, pageId) => syncRestrictionCache(queryClient, pageId, true),
+    onError: (error) =>
       notifications.show({
-        message: errorMessage || t("Failed to restrict page"),
+        message: errorMessageOf(error, t("Failed to restrict page")),
         color: "red",
-      });
-    },
+      }),
   });
 }
 
@@ -98,16 +89,12 @@ export function useUnrestrictPageMutation() {
 
   return useMutation<void, Error, string>({
     mutationFn: (pageId) => unrestrictPage(pageId),
-    onSuccess: (_, pageId) => {
-      updatePageRestrictionCache(queryClient, pageId, false);
-    },
-    onError: (error) => {
-      const errorMessage = error["response"]?.data?.message;
+    onSuccess: (_, pageId) => syncRestrictionCache(queryClient, pageId, false),
+    onError: (error) =>
       notifications.show({
-        message: errorMessage || t("Failed to remove page restriction"),
+        message: errorMessageOf(error, t("Failed to remove page restriction")),
         color: "red",
-      });
-    },
+      }),
   });
 }
 
@@ -117,18 +104,15 @@ export function useAddPagePermissionMutation() {
 
   return useMutation<void, Error, IAddPagePermission>({
     mutationFn: (data) => addPagePermission(data),
-    onSuccess: (_, variables) => {
+    onSuccess: (_, variables) =>
       queryClient.invalidateQueries({
-        queryKey: ["page-permissions", variables.pageId],
-      });
-    },
-    onError: (error) => {
-      const errorMessage = error["response"]?.data?.message;
+        queryKey: [PERMISSIONS_KEY, variables.pageId],
+      }),
+    onError: (error) =>
       notifications.show({
-        message: errorMessage || t("Failed to add permission"),
+        message: errorMessageOf(error, t("Failed to add permission")),
         color: "red",
-      });
-    },
+      }),
   });
 }
 
@@ -138,18 +122,15 @@ export function useRemovePagePermissionMutation() {
 
   return useMutation<void, Error, IRemovePagePermission>({
     mutationFn: (data) => removePagePermission(data),
-    onSuccess: (_, variables) => {
+    onSuccess: (_, variables) =>
       queryClient.invalidateQueries({
-        queryKey: ["page-permissions", variables.pageId],
-      });
-    },
-    onError: (error) => {
-      const errorMessage = error["response"]?.data?.message;
+        queryKey: [PERMISSIONS_KEY, variables.pageId],
+      }),
+    onError: (error) =>
       notifications.show({
-        message: errorMessage || t("Failed to remove permission"),
+        message: errorMessageOf(error, t("Failed to remove permission")),
         color: "red",
-      });
-    },
+      }),
   });
 }
 
@@ -159,17 +140,14 @@ export function useUpdatePagePermissionRoleMutation() {
 
   return useMutation<void, Error, IUpdatePagePermissionRole>({
     mutationFn: (data) => updatePagePermissionRole(data),
-    onSuccess: (_, variables) => {
+    onSuccess: (_, variables) =>
       queryClient.refetchQueries({
-        queryKey: ["page-permissions", variables.pageId],
-      });
-    },
-    onError: (error) => {
-      const errorMessage = error["response"]?.data?.message;
+        queryKey: [PERMISSIONS_KEY, variables.pageId],
+      }),
+    onError: (error) =>
       notifications.show({
-        message: errorMessage || t("Failed to update permission"),
+        message: errorMessageOf(error, t("Failed to update permission")),
         color: "red",
-      });
-    },
+      }),
   });
 }

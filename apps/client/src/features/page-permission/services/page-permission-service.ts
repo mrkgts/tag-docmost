@@ -6,10 +6,14 @@ import {
   IPageRestrictionInfo,
   IRemovePagePermission,
   IUpdatePagePermissionRole,
-} from "@/ee/page-permission/types/page-permission.types";
+} from "../types/page-permission.types";
 
 export async function restrictPage(pageId: string): Promise<void> {
   await api.post("/pages/restrict", { pageId });
+}
+
+export async function unrestrictPage(pageId: string): Promise<void> {
+  await api.post("/pages/remove-restriction", { pageId });
 }
 
 export async function addPagePermission(
@@ -30,26 +34,22 @@ export async function updatePagePermissionRole(
   await api.post("/pages/update-permission", data);
 }
 
-export async function unrestrictPage(pageId: string): Promise<void> {
-  await api.post("/pages/remove-restriction", { pageId });
-}
-
 export async function getPagePermissions(
   pageId: string,
   cursor?: string,
 ): Promise<IPagination<IPagePermissionMember>> {
-  const req = await api.post<IPagination<IPagePermissionMember>>(
+  const res = await api.post<IPagination<IPagePermissionMember>>(
     "/pages/permissions",
     { pageId, ...(cursor && { cursor }) },
   );
-  return req.data;
+  return res.data;
 }
 
 export async function getPageRestrictionInfo(
   pageId: string,
 ): Promise<IPageRestrictionInfo> {
-  const req = await api.post<IPageRestrictionInfo>("/pages/permission-info", {
+  const res = await api.post<IPageRestrictionInfo>("/pages/permission-info", {
     pageId,
   });
-  return req.data;
+  return res.data;
 }

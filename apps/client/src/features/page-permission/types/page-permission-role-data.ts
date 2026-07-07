@@ -15,6 +15,5 @@ export const pagePermissionRoleData: IRoleData[] = [
 ];
 
 export function getPagePermissionRoleLabel(value: string): string | undefined {
-  const role = pagePermissionRoleData.find((item) => item.value === value);
-  return role ? role.label : undefined;
+  return pagePermissionRoleData.find((item) => item.value === value)?.label;
 }

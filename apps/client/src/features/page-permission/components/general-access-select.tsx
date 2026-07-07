@@ -25,28 +25,24 @@ export function GeneralAccessSelect({
 }: GeneralAccessSelectProps) {
   const { t } = useTranslation();
 
-  const isDirectlyRestricted = value === "restricted";
-  const showInheritedState = hasInheritedRestriction && !isDirectlyRestricted;
+  const isRestricted = value === "restricted";
+  const showInherited = hasInheritedRestriction && !isRestricted;
 
-  const currentLabel = showInheritedState
+  const currentLabel = showInherited
     ? t("Restricted by parent")
-    : isDirectlyRestricted
+    : isRestricted
       ? t("Restricted")
       : t("Open");
 
-  const currentDescription = showInheritedState
+  const currentDescription = showInherited
     ? t("Inherits restrictions from ancestor page")
-    : isDirectlyRestricted
+    : isRestricted
       ? t("Only people listed below can access this page")
       : t("Everyone in this space can access");
 
-  const CurrentIcon = showInheritedState
-    ? IconShieldLock
-    : isDirectlyRestricted
-      ? IconLock
-      : IconShieldLock;
+  const CurrentIcon = isRestricted ? IconLock : IconShieldLock;
 
-  const accessOptions = [
+  const options = [
     {
       value: "open" as const,
       label: hasInheritedRestriction ? t("Restricted by parent") : t("Open"),
@@ -70,7 +66,11 @@ export function GeneralAccessSelect({
       <Menu.Target>
         <UnstyledButton className={classes.generalAccessBox} disabled={disabled}>
           <div
-            className={`${classes.generalAccessIcon} ${isDirectlyRestricted || showInheritedState ? classes.generalAccessIconRestricted : ""}`}
+            className={`${classes.generalAccessIcon} ${
+              isRestricted || showInherited
+                ? classes.generalAccessIconRestricted
+                : ""
+            }`}
           >
             <CurrentIcon size={18} stroke={1.5} />
           </div>
@@ -89,7 +89,7 @@ export function GeneralAccessSelect({
       </Menu.Target>
 
       <Menu.Dropdown>
-        {accessOptions.map((option) => (
+        {options.map((option) => (
           <Menu.Item
             key={option.value}
             onClick={() => onChange(option.value)}

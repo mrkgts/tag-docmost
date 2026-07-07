@@ -3,8 +3,12 @@ import {
   SpaceCaslAction,
   SpaceCaslSubject,
 } from "@/features/space/permissions/permissions.type";
-import { usePageRestrictionInfoQuery } from "@/ee/page-permission/queries/page-permission-query";
+import { usePageRestrictionInfoQuery } from "../queries/page-permission-query";
 
+/**
+ * Resolves whether the current user can edit a given page, accounting for
+ * page-level restrictions (which override space-level ability when present).
+ */
 export function usePagePermission(pageId: string, spaceRules: any) {
   const spaceAbility = useSpaceAbility(spaceRules);
   const { data: restrictionInfo, isLoading } =

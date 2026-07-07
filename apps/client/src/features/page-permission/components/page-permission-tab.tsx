@@ -12,22 +12,22 @@ import {
 } from "@mantine/core";
 import { useTranslation } from "react-i18next";
 import { Link, useParams } from "react-router-dom";
-import { IconArrowRight, IconLock, IconShieldLock } from "@tabler/icons-react";
+import { IconArrowRight, IconShieldLock } from "@tabler/icons-react";
 import { MultiMemberSelect } from "@/features/space/components/multi-member-select";
+import { buildPageUrl } from "@/features/page/page.utils";
 import {
   IPageRestrictionInfo,
   PagePermissionRole,
-} from "@/ee/page-permission/types/page-permission.types";
+} from "../types/page-permission.types";
+import { pagePermissionRoleData } from "../types/page-permission-role-data";
 import {
   useAddPagePermissionMutation,
   useRestrictPageMutation,
   useUnrestrictPageMutation,
-} from "@/ee/page-permission/queries/page-permission-query";
-import { pagePermissionRoleData } from "@/ee/page-permission/types/page-permission-role-data";
-import { GeneralAccessSelect } from "@/ee/page-permission";
-import { PagePermissionList } from "@/ee/page-permission";
+} from "../queries/page-permission-query";
+import { GeneralAccessSelect } from "./general-access-select";
+import { PagePermissionList } from "./page-permission-list";
 import classes from "./page-permission.module.css";
-import { buildPageUrl } from "@/features/page/page.utils";
 
 type PagePermissionTabProps = {
   pageId: string;
@@ -47,11 +47,10 @@ export function PagePermissionTab({
   const unrestrictMutation = useUnrestrictPageMutation();
   const addPermissionMutation = useAddPagePermissionMutation();
 
-  const hasInheritedRestriction = restrictionInfo.hasInheritedRestriction;
-  const hasDirectRestriction = restrictionInfo.hasDirectRestriction;
+  const { hasInheritedRestriction, hasDirectRestriction } = restrictionInfo;
   const canManage = restrictionInfo.userAccess.canManage;
 
-  const handleDirectAccessChange = async (value: "open" | "restricted") => {
+  const handleGeneralAccessChange = async (value: "open" | "restricted") => {
     if (value === "restricted" && !hasDirectRestriction) {
       await restrictMutation.mutateAsync(pageId);
     } else if (value === "open" && hasDirectRestriction) {
@@ -80,21 +79,12 @@ export function PagePermissionTab({
     setMemberIds([]);
   };
 
-  const handleRemoveAll = async () => {
-    await unrestrictMutation.mutateAsync(pageId);
-  };
-
   return (
     <Stack gap="md">
       {hasInheritedRestriction && (
         <Paper className={classes.inheritedSection} p="sm" radius="sm">
           <Group gap="sm" wrap="nowrap">
-            <ThemeIcon
-              size="lg"
-              radius="sm"
-              variant="light"
-              color="orange"
-            >
+            <ThemeIcon size="lg" radius="sm" variant="light" color="orange">
               <IconShieldLock size={18} stroke={1.5} />
             </ThemeIcon>
             <Box style={{ flex: 1 }}>
@@ -118,7 +108,10 @@ export function PagePermissionTab({
                       <Text size="xs" fw={500} c="blue">
                         {restrictionInfo.inheritedFrom.title || t("Untitled")}
                       </Text>
-                      <IconArrowRight size={12} color="var(--mantine-color-blue-6)" />
+                      <IconArrowRight
+                        size={12}
+                        color="var(--mantine-color-blue-6)"
+                      />
                     </Group>
                   </Link>
                 )}
@@ -131,7 +124,7 @@ export function PagePermissionTab({
       <Box>
         <GeneralAccessSelect
           value={hasDirectRestriction ? "restricted" : "open"}
-          onChange={handleDirectAccessChange}
+          onChange={handleGeneralAccessChange}
           disabled={!canManage}
           hasInheritedRestriction={hasInheritedRestriction}
         />
@@ -180,7 +173,7 @@ export function PagePermissionTab({
           <PagePermissionList
             pageId={pageId}
             canManage={canManage}
-            onRemoveAll={handleRemoveAll}
+            onRemoveAll={() => unrestrictMutation.mutateAsync(pageId)}
           />
         </>
       )}

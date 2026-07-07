@@ -61,29 +61,6 @@
   flex-shrink: 0;
 }
 
-.avatarStack {
-  display: flex;
-  align-items: center;
-}
-
-.avatarStackItem {
-  margin-left: -8px;
-  border: 2px solid var(--mantine-color-body);
-  border-radius: 50%;
-}
-
-.avatarStackItem:first-child {
-  margin-left: 0;
-}
-
-.specificAccessHeader {
-  display: flex;
-  align-items: center;
-  gap: var(--mantine-spacing-xs);
-  margin-top: var(--mantine-spacing-md);
-  margin-bottom: var(--mantine-spacing-xs);
-}
-
 .removeAllLink {
   cursor: pointer;
   font-size: var(--mantine-font-size-sm);
@@ -97,22 +74,6 @@
 
   &:hover {
     text-decoration: underline;
-  }
-}
-
-.inheritedInfo {
-  display: flex;
-  align-items: center;
-  gap: var(--mantine-spacing-xs);
-  padding: var(--mantine-spacing-xs) var(--mantine-spacing-sm);
-  border-radius: var(--mantine-radius-sm);
-  margin-bottom: var(--mantine-spacing-sm);
-
-  @mixin light {
-    background-color: var(--mantine-color-gray-0);
-  }
-  @mixin dark {
-    background-color: var(--mantine-color-dark-6);
   }
 }
 

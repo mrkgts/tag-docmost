@@ -4,13 +4,13 @@ import { useAtomValue } from "jotai";
 import { useEffect, useRef } from "react";
 import { modals } from "@mantine/modals";
 import { userAtom } from "@/features/user/atoms/current-user-atom";
-import { PagePermissionRole } from "@/ee/page-permission/types/page-permission.types";
+import { PagePermissionRole } from "../types/page-permission.types";
 import {
   usePagePermissionsQuery,
   useRemovePagePermissionMutation,
   useUpdatePagePermissionRoleMutation,
-} from "@/ee/page-permission/queries/page-permission-query";
-import { PagePermissionItem } from "@/ee/page-permission";
+} from "../queries/page-permission-query";
+import { PagePermissionItem } from "./page-permission-item";
 import classes from "./page-permission.module.css";
 
 type PagePermissionListProps = {
@@ -133,7 +133,7 @@ export function PagePermissionList({
         <Text size="sm" fw={500}>
           {t("People with access")}
         </Text>
-        {canManage && members.length > 0 && (
+        {canManage && (
           <Text className={classes.removeAllLink} onClick={handleRemoveAll}>
             {t("Remove all")}
           </Text>

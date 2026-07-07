@@ -7,19 +7,20 @@ import { AutoTooltipText } from "@/components/ui/auto-tooltip-text";
 import { IconGroupCircle } from "@/components/icons/icon-people-circle";
 import { userAtom } from "@/features/user/atoms/current-user-atom";
 import { formatMemberCount } from "@/lib";
-import {
-  IPagePermissionMember,
-  PagePermissionRole,
-} from "@/ee/page-permission/types/page-permission.types";
+import { IPagePermissionMember } from "../types/page-permission.types";
 import {
   pagePermissionRoleData,
   getPagePermissionRoleLabel,
-} from "@/ee/page-permission/types/page-permission-role-data";
+} from "../types/page-permission-role-data";
 import classes from "./page-permission.module.css";
 
 type PagePermissionItemProps = {
   member: IPagePermissionMember;
-  onRoleChange: (memberId: string, type: "user" | "group", role: string) => void;
+  onRoleChange: (
+    memberId: string,
+    type: "user" | "group",
+    role: string,
+  ) => void;
   onRemove: (memberId: string, type: "user" | "group") => void;
   disabled?: boolean;
 };
@@ -32,28 +33,39 @@ export function PagePermissionItem({
 }: PagePermissionItemProps) {
   const { t } = useTranslation();
   const currentUser = useAtomValue(userAtom);
-  const isCurrentUser = member.type === "user" && member.id === currentUser?.id;
+  const isCurrentUser =
+    member.type === "user" && member.id === currentUser?.id;
   const roleLabel = getPagePermissionRoleLabel(member.role);
 
   return (
     <div className={classes.permissionItem}>
       <div className={classes.permissionItemInfo}>
-        {member.type === "user" && (
+        {member.type === "user" ? (
           <CustomAvatar avatarUrl={member.avatarUrl} name={member.name} />
+        ) : (
+          <IconGroupCircle />
         )}
-        {member.type === "group" && <IconGroupCircle />}
 
         <div className={classes.permissionItemDetails}>
           <AutoTooltipText
             fz="sm"
             fw={500}
-            tooltipLabel={isCurrentUser ? `${member.name} (${t("You")})` : member.name}
+            tooltipLabel={
+              isCurrentUser ? `${member.name} (${t("You")})` : member.name
+            }
           >
             {member.name}
-            {isCurrentUser && <Text span c="dimmed"> ({t("You")})</Text>}
+            {isCurrentUser && (
+              <Text span c="dimmed">
+                {" "}
+                ({t("You")})
+              </Text>
+            )}
           </AutoTooltipText>
           <AutoTooltipText fz="xs" c="dimmed">
-            {member.type === "user" ? member.email : formatMemberCount(member.memberCount, t)}
+            {member.type === "user"
+              ? member.email
+              : formatMemberCount(member.memberCount, t)}
           </AutoTooltipText>
         </div>
       </div>
@@ -78,7 +90,9 @@ export function PagePermissionItem({
               {pagePermissionRoleData.map((role) => (
                 <Menu.Item
                   key={role.value}
-                  onClick={() => onRoleChange(member.id, member.type, role.value)}
+                  onClick={() =>
+                    onRoleChange(member.id, member.type, role.value)
+                  }
                   rightSection={
                     role.value === member.role ? <IconCheck size={16} /> : null
                   }
