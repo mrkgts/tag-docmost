@@ -5,6 +5,7 @@ import { validate } from './environment.validation';
 import { envPath } from '../../common/helpers';
 import { DomainService } from './domain.service';
 import { LicenseCheckService } from './license-check.service';
+import { FeatureFlagsService } from './feature-flags.service';
 
 @Global()
 @Module({
@@ -16,7 +17,17 @@ import { LicenseCheckService } from './license-check.service';
       validate,
     }),
   ],
-  providers: [EnvironmentService, DomainService, LicenseCheckService],
-  exports: [EnvironmentService, DomainService, LicenseCheckService],
+  providers: [
+    EnvironmentService,
+    DomainService,
+    FeatureFlagsService,
+    LicenseCheckService,
+  ],
+  exports: [
+    EnvironmentService,
+    DomainService,
+    FeatureFlagsService,
+    LicenseCheckService,
+  ],
 })
 export class EnvironmentModule {}

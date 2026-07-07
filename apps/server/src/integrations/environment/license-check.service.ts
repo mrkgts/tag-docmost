@@ -1,80 +1,42 @@
 import { Injectable } from '@nestjs/common';
-import { ModuleRef } from '@nestjs/core';
-import { EnvironmentService } from './environment.service';
-import { Feature } from '../../common/features';
+import { FeatureFlagsService } from './feature-flags.service';
 
 /**
- * TAG self-hosted build: all Enterprise features are enabled unconditionally.
+ * Feature entitlement check for the self-hosted TAG build.
  *
- * The upstream Docmost EE gate resolved features from a license key via
- * `apps/server/src/ee/licence/*`, which does not ship in this fork. On a
- * self-hosted install that require() always threw, so every premium feature
- * (SSO, MFA, page permissions, audit logs, templates, retention, API keys,
- * comment resolution, verification, imports, etc.) was locked behind an
- * "Available with a paid license" upsell.
- *
- * TAG runs its own build, so we grant the full feature set. The cloud/Stripe
- * branches are preserved for completeness but are unused when CLOUD is unset.
+ * Historically this resolved features from an EE license key by dynamically
+ * require()-ing `apps/server/src/ee/licence/*` (absent in this fork) and, in
+ * cloud mode, from a Stripe billing plan. Both paths are gone: entitlements
+ * now come from the explicit, typed {@link FeatureFlagsService}. The public
+ * shape is preserved so existing callers (space/workspace/share) are unchanged.
  */
-
-const ALL_FEATURES: string[] = Object.values(Feature);
-
 @Injectable()
 export class LicenseCheckService {
-  constructor(
-    private moduleRef: ModuleRef,
-    private environmentService: EnvironmentService,
-  ) {}
+  constructor(private readonly featureFlags: FeatureFlagsService) {}
 
-  isValidEELicense(licenseKey: string): boolean {
-    if (this.environmentService.isCloud()) {
-      return true;
-    }
-
-    // Self-hosted TAG build: always licensed.
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  isValidEELicense(_licenseKey?: string): boolean {
+    // Self-hosted TAG build is always licensed.
     return true;
   }
 
-  hasFeature(licenseKey: string, feature: string, plan?: string): boolean {
-    if (this.environmentService.isCloud()) {
-      try {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { getFeaturesForCloudPlan } = require('../../ee/licence/feature-registry');
-        return getFeaturesForCloudPlan(plan).has(feature);
-      } catch {
-        return false;
-      }
-    }
-
-    // Self-hosted TAG build: every feature is enabled.
-    return ALL_FEATURES.includes(feature);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  hasFeature(_licenseKey: string, feature: string, _plan?: string): boolean {
+    return this.featureFlags.isEnabled(feature);
   }
 
-  getFeatures(licenseKey: string): string[] {
-    // Self-hosted TAG build: full feature set.
-    return [...ALL_FEATURES];
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  getFeatures(_licenseKey?: string): string[] {
+    return this.featureFlags.enabledFeatures();
   }
 
-  resolveFeatures(licenseKey: string, plan: string): string[] {
-    if (this.environmentService.isCloud()) {
-      try {
-        // eslint-disable-next-line @typescript-eslint/no-require-imports
-        const { getFeaturesForCloudPlan } = require('../../ee/licence/feature-registry');
-        return [...getFeaturesForCloudPlan(plan)];
-      } catch {
-        return [];
-      }
-    }
-
-    return this.getFeatures(licenseKey);
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  resolveFeatures(_licenseKey?: string, _plan?: string): string[] {
+    return this.featureFlags.enabledFeatures();
   }
 
-  resolveTier(licenseKey: string, plan: string): string {
-    if (this.environmentService.isCloud()) {
-      return plan ?? 'standard';
-    }
-
-    // Self-hosted TAG build: highest tier.
-    return 'enterprise';
+  // eslint-disable-next-line @typescript-eslint/no-unused-vars
+  resolveTier(_licenseKey?: string, _plan?: string): string {
+    return this.featureFlags.tier();
   }
 }
