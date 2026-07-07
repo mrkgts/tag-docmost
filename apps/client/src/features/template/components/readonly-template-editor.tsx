@@ -4,8 +4,8 @@ import { Title } from "@mantine/core";
 import { EditorProvider } from "@tiptap/react";
 import { mainExtensions } from "@/features/editor/extensions/extensions";
 import { UniqueID } from "@docmost/editor-ext";
-import { ITemplate } from "@/ee/template/types/template.types";
-import TemplateMeta from "@/ee/template/components/template-meta";
+import { ITemplate } from "@/features/template/types/template.types";
+import TemplateMeta from "@/features/template/components/template-meta";
 
 type ReadonlyTemplateEditorProps = {
   template: ITemplate;

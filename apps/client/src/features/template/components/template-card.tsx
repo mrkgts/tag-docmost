@@ -5,7 +5,7 @@ import {
   IconTrash,
   IconFileText,
 } from "@tabler/icons-react";
-import { ITemplate } from "@/ee/template/types/template.types";
+import { ITemplate } from "@/features/template/types/template.types";
 import { useTranslation } from "react-i18next";
 import classes from "./template-card.module.css";
 

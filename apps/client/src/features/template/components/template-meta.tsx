@@ -2,7 +2,7 @@ import { Group, Text } from "@mantine/core";
 import { CustomAvatar } from "@/components/ui/custom-avatar";
 import { useTranslation } from "react-i18next";
 import { useTimeAgo } from "@/hooks/use-time-ago";
-import { ITemplate } from "@/ee/template/types/template.types";
+import { ITemplate } from "@/features/template/types/template.types";
 
 type TemplateMetaProps = {
   template: ITemplate;

@@ -21,14 +21,14 @@ import { getAppName } from "@/lib/config";
 import {
   useGetTemplatesQuery,
   useDeleteTemplateMutation,
-} from "@/ee/template/queries/template-query";
-import TemplateCard from "@/ee/template/components/template-card";
-import { ITemplate } from "@/ee/template/types/template.types";
+} from "@/features/template/queries/template-query";
+import TemplateCard from "@/features/template/components/template-card";
+import { ITemplate } from "@/features/template/types/template.types";
 import { useGetSpacesQuery } from "@/features/space/queries/space-query";
-import UseTemplateModal from "@/ee/template/components/use-template-modal";
-import TemplatePreviewModal from "@/ee/template/components/template-preview-modal";
+import UseTemplateModal from "@/features/template/components/use-template-modal";
+import TemplatePreviewModal from "@/features/template/components/template-preview-modal";
 import useUserRole from "@/hooks/use-user-role";
-import CreateTemplateModal from "@/ee/template/components/create-template-modal";
+import CreateTemplateModal from "@/features/template/components/create-template-modal";
 
 export default function TemplateList() {
   const { t } = useTranslation();

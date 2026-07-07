@@ -1,7 +1,7 @@
 import { Modal, Text, ScrollArea, Button, Group, Center, Loader } from "@mantine/core";
 import { useTranslation } from "react-i18next";
-import { useGetTemplateByIdQuery } from "@/ee/template/queries/template-query";
-import ReadonlyTemplateEditor from "@/ee/template/components/readonly-template-editor";
+import { useGetTemplateByIdQuery } from "@/features/template/queries/template-query";
+import ReadonlyTemplateEditor from "@/features/template/components/readonly-template-editor";
 
 type TemplatePreviewModalProps = {
   templateId: string;

@@ -1,5 +1,5 @@
 import api from "@/lib/api-client";
-import { ITemplate } from "@/ee/template/types/template.types";
+import { ITemplate } from "@/features/template/types/template.types";
 import { IPage } from "@/features/page/types/page.types";
 import { IPagination } from "@/lib/types.ts";
 

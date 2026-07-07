@@ -17,7 +17,7 @@ import {
   IconCheck,
 } from "@tabler/icons-react";
 import EmojiPicker from "@/components/ui/emoji-picker";
-import TemplateMeta from "@/ee/template/components/template-meta";
+import TemplateMeta from "@/features/template/components/template-meta";
 import { useTranslation } from "react-i18next";
 import { useDisclosure, useWindowEvent } from "@mantine/hooks";
 import { notifications } from "@mantine/notifications";

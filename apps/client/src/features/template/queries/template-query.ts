@@ -15,8 +15,8 @@ import {
   updateTemplate,
   deleteTemplate,
   useTemplate,
-} from "@/ee/template/services/template-service.ts";
-import { ITemplate } from "@/ee/template/types/template.types";
+} from "@/features/template/services/template-service.ts";
+import { ITemplate } from "@/features/template/types/template.types";
 import { IPagination } from "@/lib/types.ts";
 import { notifications } from "@mantine/notifications";
 import { useTranslation } from "react-i18next";

@@ -21,11 +21,11 @@ import { useTranslation } from "react-i18next";
 import {
   useGetTemplatesQuery,
   useUseTemplateMutation,
-} from "@/ee/template/queries/template-query";
+} from "@/features/template/queries/template-query";
 import { useGetSpacesQuery } from "@/features/space/queries/space-query";
-import { ITemplate } from "@/ee/template/types/template.types";
-import UseTemplateModal from "@/ee/template/components/use-template-modal";
-import TemplatePreviewModal from "@/ee/template/components/template-preview-modal";
+import { ITemplate } from "@/features/template/types/template.types";
+import UseTemplateModal from "@/features/template/components/use-template-modal";
+import TemplatePreviewModal from "@/features/template/components/template-preview-modal";
 import { buildPageUrl } from "@/features/page/page.utils";
 import classes from "./template-picker-modal.module.css";
 

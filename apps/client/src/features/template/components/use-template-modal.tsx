@@ -1,7 +1,7 @@
 import { useTranslation } from "react-i18next";
 import { useNavigate } from "react-router-dom";
-import { ITemplate } from "@/ee/template/types/template.types";
-import { useUseTemplateMutation } from "@/ee/template/queries/template-query";
+import { ITemplate } from "@/features/template/types/template.types";
+import { useUseTemplateMutation } from "@/features/template/queries/template-query";
 import { buildPageUrl } from "@/features/page/page.utils";
 import { DestinationPickerModal } from "@/components/ui/destination-picker/destination-picker-modal";
 import { DestinationSelection } from "@/components/ui/destination-picker/destination-picker.types";
