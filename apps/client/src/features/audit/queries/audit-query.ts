@@ -9,8 +9,8 @@ import {
   getAuditLogs,
   getAuditRetention,
   updateAuditRetention,
-} from "@/ee/audit/services/audit-service";
-import { IAuditLog, IAuditLogParams } from "@/ee/audit/types/audit.types";
+} from "@/features/audit/services/audit-service";
+import { IAuditLog, IAuditLogParams } from "@/features/audit/types/audit.types";
 import { IPagination } from "@/lib/types";
 import { notifications } from "@mantine/notifications";
 import { useTranslation } from "react-i18next";

@@ -15,9 +15,9 @@ import {
   IconChevronDown,
   IconArrowRight,
 } from "@tabler/icons-react";
-import { IAuditLog } from "@/ee/audit/types/audit.types";
+import { IAuditLog } from "@/features/audit/types/audit.types";
 import { CustomAvatar } from "@/components/ui/custom-avatar";
-import { getEventLabel } from "@/ee/audit/lib/audit-event-labels";
+import { getEventLabel } from "@/features/audit/lib/audit-event-labels";
 import { formattedDate } from "@/lib/time";
 import NoTableResults from "@/components/common/no-table-results";
 import classes from "./audit-logs.module.css";

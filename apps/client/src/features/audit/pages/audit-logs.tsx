@@ -21,10 +21,10 @@ import {
   useAuditLogsQuery,
   useAuditRetentionQuery,
   useUpdateAuditRetentionMutation,
-} from "@/ee/audit/queries/audit-query";
-import { IAuditLogParams } from "@/ee/audit/types/audit.types";
-import { eventFilterOptions } from "@/ee/audit/lib/audit-event-labels";
-import AuditLogsTable from "@/ee/audit/components/audit-logs-table";
+} from "@/features/audit/queries/audit-query";
+import { IAuditLogParams } from "@/features/audit/types/audit.types";
+import { eventFilterOptions } from "@/features/audit/lib/audit-event-labels";
+import AuditLogsTable from "@/features/audit/components/audit-logs-table";
 import useUserRole from "@/hooks/use-user-role";
 
 type RetentionUnit = "days" | "months" | "years";

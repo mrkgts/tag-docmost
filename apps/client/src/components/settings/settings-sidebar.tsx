@@ -118,10 +118,10 @@ const groupedData: DataGroup[] = [
         role: "admin",
       },
       {
+        // Core feature: gated by ownership only, no license-feature check.
         label: "Audit log",
         icon: IconHistory,
         path: "/settings/audit",
-        feature: Feature.AUDIT_LOGS,
         role: "owner",
         env: "selfhosted",
       },

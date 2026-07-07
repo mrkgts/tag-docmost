@@ -1,5 +1,5 @@
 import api from "@/lib/api-client";
-import { IAuditLog, IAuditLogParams } from "@/ee/audit/types/audit.types";
+import { IAuditLog, IAuditLogParams } from "@/features/audit/types/audit.types";
 import { IPagination } from "@/lib/types";
 
 export async function getAuditLogs(
