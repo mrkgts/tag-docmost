@@ -27,6 +27,7 @@ import { KnowledgeAgentModule } from './knowledge-agent/knowledge-agent.module';
 import { KbQaModule } from './kb-qa/kb-qa.module';
 import { KbStewardModule } from './kb-steward/kb-steward.module';
 import { KbGapsModule } from './kb-gaps/kb-gaps.module';
+import { TemplateModule } from './template/template.module';
 import { ClsMiddleware } from 'nestjs-cls';
 
 @Module({
@@ -52,6 +53,7 @@ import { ClsMiddleware } from 'nestjs-cls';
     KbQaModule,
     KbStewardModule,
     KbGapsModule,
+    TemplateModule,
   ],
 })
 export class CoreModule implements NestModule {
